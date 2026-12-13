@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brújula en Acción — Guía Vocacional (Alumnos 5° Año)</title>
-  <!-- Tailwind CSS -->
+  <title>Orientación intereses  — Guía Vocacional (5° Año)</title>
+
+  <!-- Tailwind CSS vía CDN para diseño responsive mobile-first -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
+
+  <!-- Tipografía Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -30,11 +32,11 @@
           }
         }
       }
-    }
+    };
   </script>
 
   <style>
-    /* Estilos base y utilidades de impresión */
+    /* Estilos generales y mejoras táctiles */
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: #f8fafc;
@@ -42,7 +44,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Ocultar scrollbar en navegación horizontal de pestañas en móvil */
+    /* Ocultar barra de desplazamiento en carrusel horizontal de pestañas en móvil */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -51,16 +53,22 @@
       scrollbar-width: none;
     }
 
-    /* Animación suave para cambios de ficha */
+    /* Transición suave al cambiar entre fichas */
     .fade-in {
-      animation: fadeIn 0.25s ease-out forwards;
+      animation: fadeIn 0.24s ease-out forwards;
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    /* Estilos limpios para Exportar / Imprimir Resumen */
+    /* Estilos limpios para Exportar / Guardar como PDF / Imprimir */
     @media print {
       body {
         background-color: #ffffff !important;
@@ -77,15 +85,9 @@
         border: 1px solid #cbd5e1 !important;
         box-shadow: none !important;
       }
-      .print-header {
-        display: block !important;
-        border-bottom: 2px solid #0f172a;
-        padding-bottom: 0.75rem;
-        margin-bottom: 1.25rem;
-      }
       input, textarea, select {
         border: 1px solid #94a3b8 !important;
-        background: #fff !important;
+        background-color: #ffffff !important;
       }
     }
   </style>
@@ -93,19 +95,23 @@
 <body class="pb-28 antialiased selection:bg-blue-100 selection:text-blue-900">
 
   <!-- =====================================================================
-       CONFIGURACIÓN RÁPIDA DEL MENTOR (Editar número y nombre aquí si hace falta)
-       Formato teléfono: código país + código área sin 0 + número sin 15 (Ej: 5492610000000)
+       CONFIGURACIÓN DEL MENTOR PARA SUBIR A GITHUB (index.html)
+       Editá estos valores antes o después de subir el archivo a tu repositorio.
+       - whatsappNumero: código de país + código de área sin 0 + número sin 15.
+         Ejemplo Mendoza: "5492615551234"
        ===================================================================== -->
   <script>
     const MENTOR_CONFIG = {
-      nombre: "César Isola",
-      whatsappNumero: "5492615334983", // <-- REEMPLAZAR AQUÍ CON EL NÚMERO REAL DE MENDOZA
-      mensajeBase: "Hola César, estoy usando la guía Brújula en Acción de 5° año y me gustaría conversar sobre mis opciones."
+      mentorName: "César Isola",
+      whatsappNumero: "5492615334983", // <-- REEMPLAZAR POR TU NÚMERO REAL DE WHATSAPP
+      programTitle: "Orientación intereses — Guía Vocacional",
+      locationLabel: "5° Año",
+      mensajeBase: "Hola César, estoy completando la guía Orientación intereses — Guía Vocacional y me gustaría conversar sobre mi proceso vocacional."
     };
   </script>
 
-  <!-- Toast / Notificación flotante (Reemplazo moderno de alert) -->
-  <div id="toast" class="no-print fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-2xl shadow-xl transition-all">
+  <!-- Notificación flotante tipo Toast (sin usar alert/confirm) -->
+  <div id="toast" class="no-print fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-2xl shadow-xl transition-all max-w-[92vw]">
     <span id="toast-icon">✅</span>
     <span id="toast-msg">Guardado automáticamente</span>
   </div>
@@ -113,33 +119,50 @@
   <!-- Encabezado Principal -->
   <header class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white pt-6 pb-8 px-4 sm:px-6 rounded-b-3xl shadow-lg">
     <div class="max-w-3xl mx-auto">
-      <div class="flex items-center justify-between gap-3 mb-3">
-        <span class="inline-flex items-center gap-1.5 bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold px-3 py-1 rounded-full">
-          🧭 5° Año Secundaria · Mendoza
+      <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3">
+        <span id="header-badge" class="inline-flex items-center gap-1.5 bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold px-3 py-1 rounded-full">
+          🧭 5° Año · Mendoza
         </span>
-        <div class="no-print flex items-center gap-2">
-          <button onclick="compartirHerramienta()" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 active:scale-95 text-white text-xs font-medium px-3 py-2 rounded-xl transition cursor-pointer" title="Compartir con un compañero">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+
+        <!-- Botones superiores: Guardar/Estado, PDF, Pasar a un amigo, Reiniciar -->
+        <div class="no-print flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button type="button" onclick="guardarDatos(true)" class="inline-flex items-center gap-1 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-emerald-200 active:scale-95 text-xs font-semibold px-2.5 py-2 rounded-xl transition cursor-pointer" title="Guardar progreso ahora">
+            <span>💾</span>
+            <span class="hidden sm:inline">Guardar</span>
+          </button>
+
+          <button type="button" onclick="window.print()" class="inline-flex items-center gap-1 bg-white/10 hover:bg-white/20 active:scale-95 text-white text-xs font-medium px-2.5 py-2 rounded-xl transition cursor-pointer" title="Exportar o imprimir resumen en PDF">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+            </svg>
+            <span class="hidden sm:inline">PDF</span>
+          </button>
+
+          <button type="button" onclick="compartirHerramienta()" class="inline-flex items-center gap-1 bg-white/10 hover:bg-white/20 active:scale-95 text-white text-xs font-medium px-2.5 py-2 rounded-xl transition cursor-pointer" title="Pasar a un amigo">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+            </svg>
             <span>Pasar a un amigo</span>
           </button>
-          <button onclick="window.print()" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 active:scale-95 text-white text-xs font-medium px-3 py-2 rounded-xl transition cursor-pointer" title="Guardar PDF o imprimir">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-            <span class="hidden sm:inline">Resumen PDF</span>
+
+          <button type="button" onclick="reiniciarFormulario()" class="inline-flex items-center gap-1 bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-rose-200 active:scale-95 text-xs font-medium px-2.5 py-2 rounded-xl transition cursor-pointer" title="Reiniciar datos guardados">
+            <span>🔄</span>
+            <span class="hidden md:inline">Reiniciar</span>
           </button>
         </div>
       </div>
 
-      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+      <h1 id="header-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
         Brújula en Acción
       </h1>
-      <p class="text-slate-300 text-sm sm:text-base mt-1.5 max-w-xl">
-        No tenés que adivinar tu futuro hoy: <strong class="text-white font-semibold">probá en chico antes de decidir en grande.</strong> Completá tus 4 fichas a tu ritmo.
+      <p class="text-slate-300 text-sm sm:text-base mt-1.5 max-w-2xl">
+        Reuní tu diagnóstico inicial, explorá con entrevistas y micro-experimentos, y tomá decisiones con evidencia. <strong class="text-white font-semibold">Probá en chico antes de decidir en grande.</strong>
       </p>
 
-      <!-- Barra de progreso -->
+      <!-- Barra de progreso general -->
       <div class="no-print mt-5 bg-slate-800/80 border border-slate-700/70 rounded-2xl p-3.5">
         <div class="flex items-center justify-between text-xs font-medium mb-2">
-          <span class="text-slate-300">Tu avance en la ruta (8 semanas)</span>
+          <span class="text-slate-300">Tu avance en el programa (Fichas 0 a 4)</span>
           <span id="progress-text" class="text-emerald-400 font-bold">0% completado</span>
         </div>
         <div class="w-full h-2.5 bg-slate-700 rounded-full overflow-hidden">
@@ -149,132 +172,280 @@
     </div>
   </header>
 
-  <!-- Navegación por Pestañas (4 Fichas de Trabajo) -->
+  <!-- Navegación de 5 Pestañas (Ficha 0 a Ficha 4) -->
   <nav class="no-print sticky top-0 z-30 bg-slate-50/95 backdrop-blur-md border-b border-slate-200/80 py-2.5 px-4">
     <div class="max-w-3xl mx-auto flex gap-2 overflow-x-auto no-scrollbar">
-      <button onclick="cambiarFicha(1)" id="tab-1" class="tab-btn flex-1 min-w-[130px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-blue-600 text-white shadow-sm">
-        <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-[11px] font-bold">1</span>
+      <button type="button" onclick="cambiarFicha(0)" id="tab-0" class="tab-btn flex-1 min-w-[115px] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-blue-600 text-white shadow-sm">
+        <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-[11px] font-bold">0</span>
+        <span>BTSA y PDFs</span>
+      </button>
+      <button type="button" onclick="cambiarFicha(1)" id="tab-1" class="tab-btn flex-1 min-w-[115px] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
+        <span class="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center text-[11px] font-bold">1</span>
         <span>Mapa Partida</span>
       </button>
-      <button onclick="cambiarFicha(2)" id="tab-2" class="tab-btn flex-1 min-w-[130px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
+      <button type="button" onclick="cambiarFicha(2)" id="tab-2" class="tab-btn flex-1 min-w-[115px] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
         <span class="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center text-[11px] font-bold">2</span>
         <span>Entrevistas</span>
       </button>
-      <button onclick="cambiarFicha(3)" id="tab-3" class="tab-btn flex-1 min-w-[130px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
+      <button type="button" onclick="cambiarFicha(3)" id="tab-3" class="tab-btn flex-1 min-w-[115px] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
         <span class="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center text-[11px] font-bold">3</span>
         <span>Experimentos</span>
       </button>
-      <button onclick="cambiarFicha(4)" id="tab-4" class="tab-btn flex-1 min-w-[130px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
+      <button type="button" onclick="cambiarFicha(4)" id="tab-4" class="tab-btn flex-1 min-w-[115px] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
         <span class="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center text-[11px] font-bold">4</span>
         <span>Matriz 2x2</span>
       </button>
     </div>
   </nav>
 
-  <!-- Contenedor Principal de las 4 Fichas -->
+  <!-- Contenedor Principal -->
   <main class="max-w-3xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
 
-    <!-- Nombre opcional del estudiante para personalizar impresión -->
+    <!-- Datos básicos del estudiante para su resumen -->
     <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2.5 flex-1">
         <span class="text-xl">👋</span>
-        <div>
+        <div class="flex-1">
           <label for="student-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Tu nombre y colegio (opcional)</label>
-          <input type="text" id="student-name" placeholder="Ej: Lucas — 5° B, Mendoza" oninput="guardarDatos()" class="w-full sm:w-72 text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none border-b border-transparent focus:border-blue-500 py-0.5" />
+          <input type="text" id="student-name" placeholder="Ej: Valentina — 5° A, Godoy Cruz, Mendoza" oninput="guardarDatos()" class="w-full sm:w-80 text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none border-b border-transparent focus:border-blue-500 py-0.5" />
         </div>
       </div>
       <span class="no-print text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg font-medium self-start sm:self-center">
-        💾 Se guarda solo en tu celu
+        💾 Notas guardadas en localStorage
       </span>
     </div>
 
     <!-- =====================================================================
-         FICHA 1: MAPA DE PARTIDA (SEMANA 1)
+         FICHA 0: TU PUNTO DE PARTIDA — BTSA Y PROFESIONES
          ===================================================================== -->
-    <section id="ficha-1" class="ficha-panel print-show-all fade-in bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-sm space-y-6">
+    <section id="ficha-0" class="ficha-panel print-show-all fade-in bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-sm space-y-6">
       <div class="border-b border-slate-100 pb-4">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full">Ficha 1 · Semana 1</span>
-          <span class="text-xs text-slate-400 font-medium">Tu punto de partida</span>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">Ficha 0 · Inicio del Recorrido</span>
+          <span class="text-xs text-slate-400 font-medium">Centralizá tu diagnóstico y PDFs</span>
         </div>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-2">Mapa de Partida: Tu Lista y tu Energía</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-2">Tu Punto de Partida: BTSA y Profesiones</h2>
         <p class="text-sm text-slate-600 mt-1">
-          A partir del informe y el listado que recibiste de tu mentor, cargá tus opciones sugeridas y elegí <strong>3 hipótesis</strong> para poner a prueba en la vida real.
+          Acá reunís el resultado de tu encuesta <strong>BTSA</strong> y el <strong>Informe de Profesiones Adecuadas</strong> que te preparó tu mentor para tener todo ordenado antes de empezar a explorar.
         </p>
       </div>
 
-      <!-- 1A. Listado recibido del Mentor -->
+      <!-- Flujo claro de 5 pasos -->
+      <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 space-y-3">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">🔄 Cómo funciona nuestro flujo de trabajo (5 pasos)</h3>
+        <ol class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
+          <li class="bg-white p-2.5 rounded-xl border border-slate-200">
+            <span class="font-extrabold text-indigo-600 block mb-0.5">1. Encuesta BTSA</span>
+            <span class="text-slate-600">Completás la encuesta y generás tu PDF inicial.</span>
+          </li>
+          <li class="bg-white p-2.5 rounded-xl border border-slate-200">
+            <span class="font-extrabold text-indigo-600 block mb-0.5">2. Envío del PDF</span>
+            <span class="text-slate-600">Me enviás el PDF con los 4 cuadrantes.</span>
+          </li>
+          <li class="bg-white p-2.5 rounded-xl border border-slate-200">
+            <span class="font-extrabold text-indigo-600 block mb-0.5">3. Carga y análisis</span>
+            <span class="text-slate-600">Cargo tus valores y evalúo el perfil.</span>
+          </li>
+          <li class="bg-white p-2.5 rounded-xl border border-slate-200">
+            <span class="font-extrabold text-indigo-600 block mb-0.5">4. Informe de carreras</span>
+            <span class="text-slate-600">Recibís las profesiones adecuadas a tu perfil.</span>
+          </li>
+          <li class="bg-white p-2.5 rounded-xl border border-indigo-200 bg-indigo-50/40">
+            <span class="font-extrabold text-emerald-700 block mb-0.5">5. Brújula en Acción</span>
+            <span class="text-slate-700">Cargás tus PDFs acá y probás en las Fichas 1 a 4.</span>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Carga y previsualización de PDFs en la sesión activa -->
+      <div class="space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <label for="pdf-upload-input" class="block text-sm font-bold text-slate-800">
+              1. Adjuntá y visualizá tus PDFs (Informe BTSA y/o Informe de Profesiones)
+            </label>
+            <p class="text-xs text-slate-500">Podés seleccionar uno o varios archivos PDF desde tu celular o computadora para abrirlos al instante.</p>
+          </div>
+          <label for="pdf-upload-input" class="no-print inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-xs transition cursor-pointer shrink-0">
+            <span>📎 Seleccionar PDF(s)</span>
+          </label>
+          <input type="file" id="pdf-upload-input" accept="application/pdf,.pdf" multiple onchange="manejarCargaPDFs(event)" class="hidden" />
+        </div>
+
+        <!-- Aviso importante sobre persistencia de archivos PDF vs texto en localStorage -->
+        <div class="rounded-2xl bg-amber-50 border border-amber-300/90 p-3.5 text-xs text-amber-950 flex items-start gap-2.5">
+          <span class="text-base shrink-0">💡</span>
+          <div class="space-y-1">
+            <p class="font-bold">Recordatorio importante sobre tus archivos PDF:</p>
+            <p class="leading-relaxed">
+              Los datos de texto y notas se guardan automáticamente en el navegador (<code class="font-mono bg-amber-100 px-1 rounded">localStorage</code>), pero <strong>los archivos PDF cargados se previsualizan en tu sesión actual y no quedan almacenados de forma permanente dentro del código HTML</strong>. Guardá siempre tus PDFs originales en tu celular o en tu <strong>Google Drive</strong> para tenerlos respaldados y volver a abrirlos cuando quieras.
+            </p>
+          </div>
+        </div>
+
+        <!-- Lista de PDFs cargados en la sesión -->
+        <div id="pdf-list-container" class="space-y-2.5">
+          <div id="pdf-empty-state" class="text-center py-6 px-4 rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 text-xs sm:text-sm text-slate-500">
+            Todavía no seleccionaste ningún PDF en esta sesión. Tocá <strong>"Seleccionar PDF(s)"</strong> para cargar tu informe BTSA o el informe de profesiones.
+          </div>
+        </div>
+
+        <!-- Visor embebido opcional para el PDF seleccionado -->
+        <div id="pdf-viewer-box" class="hidden rounded-2xl border border-slate-200 bg-slate-900 overflow-hidden shadow-sm">
+          <div class="flex items-center justify-between px-4 py-2.5 bg-slate-800 text-white text-xs">
+            <span id="pdf-viewer-title" class="font-semibold truncate">Vista previa de PDF</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <a id="pdf-viewer-external" href="#" target="_blank" rel="noopener noreferrer" class="bg-blue-500/20 hover:bg-blue-500/30 text-blue-200 px-2.5 py-1 rounded-lg font-medium">
+                Abrir en pestaña ↗
+              </a>
+              <button type="button" onclick="cerrarVisorPDF()" class="bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg font-medium cursor-pointer">
+                Cerrar ✕
+              </button>
+            </div>
+          </div>
+          <iframe id="pdf-viewer-frame" title="Visor de PDF" class="w-full h-80 sm:h-96 bg-white" src=""></iframe>
+        </div>
+      </div>
+
+      <!-- Transcripción de los 4 cuadrantes BTSA -->
+      <div class="space-y-3 pt-2">
+        <div>
+          <h3 class="text-sm font-bold text-slate-800">2. Valores de tus 4 cuadrantes (Encuesta BTSA)</h3>
+          <p class="text-xs text-slate-500">Anotá los valores o porcentajes de tu informe BTSA para tener tu perfil a la vista.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-blue-50/60 border border-blue-200 rounded-2xl p-3.5">
+            <label for="btsa-q1" class="block text-xs font-bold text-blue-900 mb-1">Cuadrante 1 (Analítico / Lógico)</label>
+            <input type="text" id="btsa-q1" oninput="guardarDatos()" placeholder="Ej: Valor 82 / Alto" class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-blue-200 focus:outline-none focus:border-blue-600" />
+          </div>
+
+          <div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-3.5">
+            <label for="btsa-q2" class="block text-xs font-bold text-emerald-900 mb-1">Cuadrante 2 (Organizativo / Secuencial)</label>
+            <input type="text" id="btsa-q2" oninput="guardarDatos()" placeholder="Ej: Valor 68 / Medio-Alto" class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-emerald-200 focus:outline-none focus:border-emerald-600" />
+          </div>
+
+          <div class="bg-rose-50/60 border border-rose-200 rounded-2xl p-3.5">
+            <label for="btsa-q3" class="block text-xs font-bold text-rose-900 mb-1">Cuadrante 3 (Relacional / Interpersonal)</label>
+            <input type="text" id="btsa-q3" oninput="guardarDatos()" placeholder="Ej: Valor 74 / Alto" class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-rose-200 focus:outline-none focus:border-rose-600" />
+          </div>
+
+          <div class="bg-amber-50/60 border border-amber-200 rounded-2xl p-3.5">
+            <label for="btsa-q4" class="block text-xs font-bold text-amber-900 mb-1">Cuadrante 4 (Creativo / Holístico)</label>
+            <input type="text" id="btsa-q4" oninput="guardarDatos()" placeholder="Ej: Valor 79 / Alto" class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-amber-200 focus:outline-none focus:border-amber-600" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Síntesis del Informe de Profesiones del Mentor -->
+      <div class="space-y-2 pt-1">
+        <label for="informe-mentor-resumen" class="block text-sm font-bold text-slate-800">
+          3. Resumen o notas clave del Informe de Profesiones de tu mentor
+        </label>
+        <p class="text-xs text-slate-500">Copiá o resumí las recomendaciones principales que te envió tu mentor para usarlas en la Ficha 1.</p>
+        <textarea id="informe-mentor-resumen" rows="3" oninput="guardarDatos()" placeholder="Ej: Perfil con fuerte combinación analítica y creativa. Áreas destacadas en tecnología, diseño de productos y gestión..." class="w-full bg-slate-50 text-xs sm:text-sm text-slate-900 px-3.5 py-2.5 rounded-2xl border border-slate-300 focus:bg-white focus:outline-none focus:border-indigo-600"></textarea>
+      </div>
+
+      <div class="no-print pt-2 flex justify-end">
+        <button type="button" onclick="cambiarFicha(1)" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-sm transition cursor-pointer">
+          <span>Ir a Ficha 1: Mapa de Partida</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         FICHA 1: MAPA DE PARTIDA
+         ===================================================================== -->
+    <section id="ficha-1" class="ficha-panel print-show-all hidden fade-in bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full">Ficha 1 · Mapa de Partida</span>
+          <button type="button" onclick="copiarResumenDesdeFicha0()" class="no-print text-xs font-semibold text-indigo-700 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-xl transition cursor-pointer">
+            ↙ Traer notas de Ficha 0
+          </button>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-2">Mapa de Partida: Carreras Sugeridas y 3 Hipótesis</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Anotá las <strong>carreras tradicionales</strong> y <strong>carreras emergentes</strong> sugeridas en tu informe, seleccioná <strong>3 hipótesis</strong> para explorar y registrá qué te da o te quita energía.
+        </p>
+      </div>
+
+      <!-- Carreras tradicionales y emergentes sugeridas por el mentor -->
       <div class="space-y-3">
         <div>
           <label class="block text-sm font-bold text-slate-800">
-            1. El listado que recibiste en tu informe del mentor
+            1. Carreras tradicionales y emergentes sugeridas por tu mentor
           </label>
-          <p class="text-xs text-slate-500">Transcribí acá las carreras tradicionales y emergentes sugeridas para tenerlas siempre a mano.</p>
+          <p class="text-xs text-slate-500">Cargá el listado que recibiste para tenerlo organizado antes de elegir tus 3 hipótesis.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="bg-blue-50/50 p-3.5 rounded-2xl border border-blue-200/80">
             <label for="mentor-trad" class="block text-xs font-bold text-blue-800 mb-1.5">🏛️ Carreras Tradicionales sugeridas</label>
-            <textarea id="mentor-trad" rows="3" oninput="guardarDatos()" placeholder="Ej: Ingeniería Industrial, Contador Público, Lic. en Administración..." class="w-full bg-white text-xs sm:text-sm text-slate-900 px-3 py-2 rounded-xl border border-blue-200 focus:outline-none focus:border-blue-600"></textarea>
+            <textarea id="mentor-trad" rows="3" oninput="guardarDatos()" placeholder="Ej: Ingeniería Industrial, Contador Público, Lic. en Administración, Arquitectura..." class="w-full bg-white text-xs sm:text-sm text-slate-900 px-3 py-2 rounded-xl border border-blue-200 focus:outline-none focus:border-blue-600"></textarea>
           </div>
 
           <div class="bg-amber-50/50 p-3.5 rounded-2xl border border-amber-200/80">
             <label for="mentor-emerg" class="block text-xs font-bold text-amber-800 mb-1.5">🚀 Carreras Emergentes sugeridas</label>
-            <textarea id="mentor-emerg" rows="3" oninput="guardarDatos()" placeholder="Ej: Ciencia de Datos, Diseño UX/UI, Negocios Digitales, Biotecnología..." class="w-full bg-white text-xs sm:text-sm text-slate-900 px-3 py-2 rounded-xl border border-amber-200 focus:outline-none focus:border-amber-600"></textarea>
+            <textarea id="mentor-emerg" rows="3" oninput="guardarDatos()" placeholder="Ej: Ciencia de Datos, Diseño UX/UI, Biotecnología, Gestión de Sostenibilidad..." class="w-full bg-white text-xs sm:text-sm text-slate-900 px-3 py-2 rounded-xl border border-amber-200 focus:outline-none focus:border-amber-600"></textarea>
           </div>
         </div>
       </div>
 
-      <!-- 1B. Tus 3 Hipótesis de Carrera -->
+      <!-- 3 Hipótesis de Exploración -->
       <div class="space-y-3 pt-2">
         <div>
           <label class="block text-sm font-bold text-slate-800">
             2. Elegí tus 3 Hipótesis de Exploración
           </label>
-          <p class="text-xs text-slate-500">De esa lista que recibiste, seleccioná 3 caminos para investigar (no es una decisión definitiva, son hipótesis a probar).</p>
+          <p class="text-xs text-slate-500">No son sentencias definitivas: son 3 caminos concretos que vas a investigar y probar.</p>
         </div>
 
         <div class="space-y-3">
           <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
             <label for="hip-1" class="block text-xs font-bold text-blue-700 mb-1">Hipótesis 1 · Carrera tradicional</label>
-            <input type="text" id="hip-1" oninput="actualizarHipotesis()" placeholder="Ej: Ingeniería Industrial / Psicología / Arquitectura..." class="w-full bg-white text-sm text-slate-900 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600" />
+            <input type="text" id="hip-1" oninput="actualizarHipotesis()" placeholder="Ej: Ingeniería Industrial" class="w-full bg-white text-sm text-slate-900 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600" />
           </div>
 
           <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
             <label for="hip-2" class="block text-xs font-bold text-emerald-700 mb-1">Hipótesis 2 · Carrera alternativa</label>
-            <input type="text" id="hip-2" oninput="actualizarHipotesis()" placeholder="Ej: Lic. en Economía / Comunicación / Medicina..." class="w-full bg-white text-sm text-slate-900 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600" />
+            <input type="text" id="hip-2" oninput="actualizarHipotesis()" placeholder="Ej: Lic. en Economía / Diseño Gráfico" class="w-full bg-white text-sm text-slate-900 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600" />
           </div>
 
           <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
             <label for="hip-3" class="block text-xs font-bold text-amber-700 mb-1">Hipótesis 3 · Carrera emergente</label>
-            <input type="text" id="hip-3" oninput="actualizarHipotesis()" placeholder="Ej: Ciencia de Datos / Diseño UX-UI / Bioingeniería..." class="w-full bg-white text-sm text-slate-900 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600" />
+            <input type="text" id="hip-3" oninput="actualizarHipotesis()" placeholder="Ej: Ciencia de Datos / Diseño UX-UI" class="w-full bg-white text-sm text-slate-900 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600" />
           </div>
         </div>
       </div>
 
-      <!-- 1C. Reflexión sobre Energía Natural vs Desgaste -->
+      <!-- Energía Natural vs Desgaste -->
       <div class="space-y-3 pt-2">
         <div>
           <label class="block text-sm font-bold text-slate-800">
-            3. Tu termómetro de energía (según tu experiencia e informe)
+            3. Energía Natural vs. Desgaste
           </label>
-          <p class="text-xs text-slate-500">Anotá qué tipo de tareas o entornos te recargan y cuáles te agotan rápido.</p>
+          <p class="text-xs text-slate-500">Registrá qué dinámicas te recargan y cuáles te drenan energía en tu día a día.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="bg-emerald-50/60 p-3.5 rounded-2xl border border-emerald-200">
-            <label for="energia-alta" class="block text-xs font-bold text-emerald-800 mb-1.5">⚡ Actividades que me dan energía natural</label>
-            <textarea id="energia-alta" rows="2" oninput="guardarDatos()" placeholder="Ej: Resolver problemas lógicos, crear ideas, organizar equipos, ayudar a otros..." class="w-full bg-white text-xs sm:text-sm text-slate-900 px-3 py-2 rounded-xl border border-emerald-200 focus:outline-none focus:border-emerald-600"></textarea>
+            <label for="energia-alta" class="block text-xs font-bold text-emerald-800 mb-1.5">⚡ Energía natural (me recarga)</label>
+            <textarea id="energia-alta" rows="2" oninput="guardarDatos()" placeholder="Ej: Resolver acertijos, armar proyectos visuales, conversar y debatir ideas..." class="w-full bg-white text-xs sm:text-sm text-slate-900 px-3 py-2 rounded-xl border border-emerald-200 focus:outline-none focus:border-emerald-600"></textarea>
           </div>
 
           <div class="bg-rose-50/60 p-3.5 rounded-2xl border border-rose-200">
-            <label for="energia-baja" class="block text-xs font-bold text-rose-800 mb-1.5">🔋 Actividades que me generan desgaste</label>
-            <textarea id="energia-baja" rows="2" oninput="guardarDatos()" placeholder="Ej: Tareas repetitivas sin sentido, estar solo frente a una pantalla todo el día, improvisar sin plan..." class="w-full bg-white text-xs sm:text-sm text-slate-900 px-3 py-2 rounded-xl border border-rose-200 focus:outline-none focus:border-rose-600"></textarea>
+            <label for="energia-baja" class="block text-xs font-bold text-rose-800 mb-1.5">🔋 Desgaste (me agota rápido)</label>
+            <textarea id="energia-baja" rows="2" oninput="guardarDatos()" placeholder="Ej: Memorizar listas sin aplicación práctica, planillas monótonas, discusiones eternas..." class="w-full bg-white text-xs sm:text-sm text-slate-900 px-3 py-2 rounded-xl border border-rose-200 focus:outline-none focus:border-rose-600"></textarea>
           </div>
         </div>
       </div>
 
-      <div class="no-print pt-2 flex justify-end">
+      <div class="no-print pt-2 flex items-center justify-between">
+        <button type="button" onclick="cambiarFicha(0)" class="text-slate-600 hover:text-slate-900 font-semibold text-sm px-4 py-2.5 rounded-xl cursor-pointer">
+          ← Ficha 0
+        </button>
         <button type="button" onclick="cambiarFicha(2)" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-sm transition cursor-pointer">
           <span>Ir a Ficha 2: Entrevistas</span>
           <span>→</span>
@@ -283,17 +454,17 @@
     </section>
 
     <!-- =====================================================================
-         FICHA 2: EXPLORACIÓN DE CAMPO (SEMANAS 2 Y 3)
+         FICHA 2: EXPLORACIÓN DE CAMPO (ENTREVISTAS)
          ===================================================================== -->
     <section id="ficha-2" class="ficha-panel print-show-all hidden fade-in bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-sm space-y-6">
       <div class="border-b border-slate-100 pb-4">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Ficha 2 · Semanas 2 y 3</span>
-          <span class="text-xs text-slate-400 font-medium">Salir de la burbuja</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Ficha 2 · Exploración de Campo</span>
+          <span class="text-xs text-slate-400 font-medium">3 charlas breves</span>
         </div>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-2">Exploración de Campo: 3 Charlas de 20 Minutos</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-2">Exploración de Campo: 5 Preguntas Clave y 3 Entrevistas</h2>
         <p class="text-sm text-slate-600 mt-1">
-          Los folletos universitarios muestran lo ideal; hablar con alguien que ya está ahí (un estudiante de 4°/5° año o un profesional joven de 22–30 años en Mendoza) te muestra la <strong>película real</strong>.
+          Conversá 15–20 minutos con estudiantes avanzados o profesionales jóvenes (idealmente en Mendoza) para conocer la rutina real de cada una de tus 3 hipótesis.
         </p>
       </div>
 
@@ -302,7 +473,7 @@
         <button type="button" onclick="togglePreguntas()" class="w-full flex items-center justify-between p-4 text-left font-bold text-blue-950 text-sm sm:text-base cursor-pointer">
           <span class="flex items-center gap-2">
             <span>🎙️</span>
-            <span>Guía: Las 5 Preguntas Clave para tu entrevista</span>
+            <span>Guía desplegable: Las 5 Preguntas Clave</span>
           </span>
           <span id="preguntas-chevron" class="text-blue-700 text-xs font-semibold bg-white px-2.5 py-1 rounded-lg border border-blue-200">Ocultar ▲</span>
         </button>
@@ -310,74 +481,77 @@
         <div id="preguntas-body" class="px-4 pb-4 space-y-2.5 text-sm text-slate-700 border-t border-blue-100 pt-3">
           <div class="flex gap-2.5 items-start bg-white p-3 rounded-xl border border-blue-100">
             <span class="font-extrabold text-blue-600">1.</span>
-            <p><strong>"¿Cómo es un martes cualquiera en tu cursado o trabajo?"</strong> <span class="text-xs text-slate-500 block mt-0.5">Te permite ver la rutina real hora por hora, lejos de las películas.</span></p>
+            <p><strong>"¿Cómo es un martes cualquiera en tu cursado o trabajo?"</strong> <span class="text-xs text-slate-500 block mt-0.5">Muestra el día a día concreto, más allá de los folletos.</span></p>
           </div>
           <div class="flex gap-2.5 items-start bg-white p-3 rounded-xl border border-blue-100">
             <span class="font-extrabold text-blue-600">2.</span>
-            <p><strong>"¿Qué parte del día te da más energía y cuál te resulta más pesada o aburrida?"</strong> <span class="text-xs text-slate-500 block mt-0.5">Comparalo directo con tu estilo Benziger de la Ficha 1.</span></p>
+            <p><strong>"¿Qué parte del día te da más energía y cuál te resulta más pesada?"</strong> <span class="text-xs text-slate-500 block mt-0.5">Contrasta con tu energía natural y desgaste de la Ficha 1.</span></p>
           </div>
           <div class="flex gap-2.5 items-start bg-white p-3 rounded-xl border border-blue-100">
             <span class="font-extrabold text-blue-600">3.</span>
-            <p><strong>"¿Qué mito o idea sobre esta carrera descubriste que era falsa?"</strong> <span class="text-xs text-slate-500 block mt-0.5">Evita que elijas por prejuicios o idealizaciones.</span></p>
+            <p><strong>"¿Qué mito o idea sobre esta carrera descubriste que era falsa?"</strong> <span class="text-xs text-slate-500 block mt-0.5">Ayuda a derribar prejuicios o expectativas irreales.</span></p>
           </div>
           <div class="flex gap-2.5 items-start bg-white p-3 rounded-xl border border-blue-100">
             <span class="font-extrabold text-blue-600">4.</span>
-            <p><strong>"¿Qué habilidades reales se usan más hoy en día?"</strong> <span class="text-xs text-slate-500 block mt-0.5">Ej: trabajar con datos, negociar, programar, redactar, coordinar gente.</span></p>
+            <p><strong>"¿Qué habilidades reales se usan más hoy en este campo?"</strong> <span class="text-xs text-slate-500 block mt-0.5">Por ejemplo: análisis de datos, comunicación, trabajo en equipo, prototipado.</span></p>
           </div>
           <div class="flex gap-2.5 items-start bg-white p-3 rounded-xl border border-blue-100">
             <span class="font-extrabold text-blue-600">5.</span>
-            <p><strong>"Si volvieras a tener 17 años hoy en Mendoza, ¿qué probarías antes de anotarte?"</strong> <span class="text-xs text-slate-500 block mt-0.5">Te regala el mejor consejo práctico para tu Ficha 3.</span></p>
+            <p><strong>"Si volvieras a tener 17 años hoy en Mendoza, ¿qué probarías antes de anotarte?"</strong> <span class="text-xs text-slate-500 block mt-0.5">Te inspira ideas directas para la Ficha 3.</span></p>
           </div>
 
-          <div class="no-print pt-1 flex justify-end">
-            <button type="button" onclick="copiarPreguntas()" class="text-xs font-semibold text-blue-700 hover:text-blue-900 bg-white border border-blue-200 px-3 py-2 rounded-xl shadow-xs cursor-pointer">
-              📋 Copiar preguntas para mandar por WhatsApp
+          <div class="no-print pt-1 flex flex-wrap items-center justify-end gap-2">
+            <button type="button" onclick="copiarPreguntas()" class="text-xs font-semibold text-blue-700 hover:text-blue-900 bg-white border border-blue-200 px-3 py-2 rounded-xl shadow-2xs cursor-pointer">
+              📋 Copiar preguntas
             </button>
+            <a id="wa-share-questions" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-emerald-800 hover:text-emerald-950 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 px-3 py-2 rounded-xl shadow-2xs transition">
+              💬 Enviar preguntas por WhatsApp
+            </a>
           </div>
         </div>
       </div>
 
-      <!-- Registro rápido de las 3 charlas -->
+      <!-- Registro de 3 entrevistas -->
       <div class="space-y-4">
-        <h3 class="text-sm font-bold text-slate-800">Bitácora rápida de tus 3 conversaciones:</h3>
+        <h3 class="text-sm font-bold text-slate-800">Registro de tus 3 entrevistas:</h3>
 
-        <!-- Charla 1 -->
+        <!-- Entrevista 1 -->
         <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-blue-700">Charla #1 · <span id="label-ent-1" class="text-slate-700">Hipótesis 1</span></span>
+            <span class="text-xs font-bold text-blue-700">Entrevista #1 · <span id="label-ent-1" class="text-slate-700">Hipótesis 1</span></span>
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 cursor-pointer select-none">
-              <input type="checkbox" id="ent-done-1" onchange="guardarDatos()" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
-              <span>¡Charla hecha!</span>
+              <input type="checkbox" id="ent-done-1" onchange="guardarDatos()" class="w-4 h-4 rounded text-emerald-600" />
+              <span>Realizada</span>
             </label>
           </div>
-          <input type="text" id="ent-who-1" oninput="guardarDatos()" placeholder="¿Con quién hablaste? (Ej: Sofía, 4° año en UNCuyo / Junior en empresa TIC)" class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600" />
-          <textarea id="ent-note-1" rows="2" oninput="guardarDatos()" placeholder="El dato clave que me sorprendió fue..." class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600"></textarea>
+          <input type="text" id="ent-who-1" oninput="guardarDatos()" placeholder="¿A quién entrevistaste? (Nombre, carrera/rol, lugar en Mendoza)" class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600" />
+          <textarea id="ent-note-1" rows="2" oninput="guardarDatos()" placeholder="Hallazgos clave, rutina real y qué te llamó la atención..." class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600"></textarea>
         </div>
 
-        <!-- Charla 2 -->
+        <!-- Entrevista 2 -->
         <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-emerald-700">Charla #2 · <span id="label-ent-2" class="text-slate-700">Hipótesis 2</span></span>
+            <span class="text-xs font-bold text-emerald-700">Entrevista #2 · <span id="label-ent-2" class="text-slate-700">Hipótesis 2</span></span>
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 cursor-pointer select-none">
-              <input type="checkbox" id="ent-done-2" onchange="guardarDatos()" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
-              <span>¡Charla hecha!</span>
+              <input type="checkbox" id="ent-done-2" onchange="guardarDatos()" class="w-4 h-4 rounded text-emerald-600" />
+              <span>Realizada</span>
             </label>
           </div>
-          <input type="text" id="ent-who-2" oninput="guardarDatos()" placeholder="¿Con quién hablaste?" class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600" />
-          <textarea id="ent-note-2" rows="2" oninput="guardarDatos()" placeholder="El dato clave que me sorprendió fue..." class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600"></textarea>
+          <input type="text" id="ent-who-2" oninput="guardarDatos()" placeholder="¿A quién entrevistaste? (Nombre, carrera/rol, lugar en Mendoza)" class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600" />
+          <textarea id="ent-note-2" rows="2" oninput="guardarDatos()" placeholder="Hallazgos clave, rutina real y qué te llamó la atención..." class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600"></textarea>
         </div>
 
-        <!-- Charla 3 -->
+        <!-- Entrevista 3 -->
         <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-amber-700">Charla #3 · <span id="label-ent-3" class="text-slate-700">Hipótesis 3</span></span>
+            <span class="text-xs font-bold text-amber-700">Entrevista #3 · <span id="label-ent-3" class="text-slate-700">Hipótesis 3</span></span>
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 cursor-pointer select-none">
-              <input type="checkbox" id="ent-done-3" onchange="guardarDatos()" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
-              <span>¡Charla hecha!</span>
+              <input type="checkbox" id="ent-done-3" onchange="guardarDatos()" class="w-4 h-4 rounded text-emerald-600" />
+              <span>Realizada</span>
             </label>
           </div>
-          <input type="text" id="ent-who-3" oninput="guardarDatos()" placeholder="¿Con quién hablaste?" class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600" />
-          <textarea id="ent-note-3" rows="2" oninput="guardarDatos()" placeholder="El dato clave que me sorprendió fue..." class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600"></textarea>
+          <input type="text" id="ent-who-3" oninput="guardarDatos()" placeholder="¿A quién entrevistaste? (Nombre, carrera/rol, lugar en Mendoza)" class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600" />
+          <textarea id="ent-note-3" rows="2" oninput="guardarDatos()" placeholder="Hallazgos clave, rutina real y qué te llamó la atención..." class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600"></textarea>
         </div>
       </div>
 
@@ -393,25 +567,25 @@
     </section>
 
     <!-- =====================================================================
-         FICHA 3: MICRO-EXPERIMENTOS (SEMANAS 4 A 7)
+         FICHA 3: MICRO-EXPERIMENTOS
          ===================================================================== -->
     <section id="ficha-3" class="ficha-panel print-show-all hidden fade-in bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-sm space-y-6">
       <div class="border-b border-slate-100 pb-4">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-3 py-1 rounded-full">Ficha 3 · Semanas 4 a 7</span>
-          <span class="text-xs text-slate-400 font-medium">Actuar primero, decidir después</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-3 py-1 rounded-full">Ficha 3 · Micro-Experimentos</span>
+          <span class="text-xs text-slate-400 font-medium">2 pruebas reales</span>
         </div>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-2">Micro-Experimentos de Bajo Costo</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-2">Micro-Experimentos de Bajo Costo en Mendoza</h2>
         <p class="text-sm text-slate-600 mt-1">
-          Elegí <strong>2 pruebas reales</strong> (de 1 día a 3 semanas) para sentir en el cuerpo cómo es hacer esa tarea antes de inscribirte a una carrera de 5 años.
+          Elegí <strong>2 pruebas concretas</strong> (de 1 día a 3 semanas) para experimentar en acción antes de tomar una decisión académica de largo plazo.
         </p>
       </div>
 
-      <!-- Ideas prácticas aplicables en Mendoza según modalidad de energía -->
+      <!-- Ideas orientadas a Mendoza: Formato Reflexivo/Individual vs Social/Grupal -->
       <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-blue-950 text-white p-4 sm:p-5 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-300">💡 Ideas prácticas en Mendoza según tu estilo de energía</span>
-          <span class="text-[11px] bg-white/15 px-2.5 py-0.5 rounded-full text-blue-100">Elegí el formato que mejor te recargue</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-300">💡 Ideas prácticas en Mendoza para probar</span>
+          <span class="text-[11px] bg-white/15 px-2.5 py-0.5 rounded-full text-blue-100">Elegí el formato que mejor encaje con vos</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-200">
@@ -422,9 +596,9 @@
               <span>Formato Reflexivo / Individual</span>
             </div>
             <ul class="space-y-1.5 text-xs text-slate-200/95 leading-relaxed">
-              <li>• <strong>Mini-proyecto propio:</strong> Armá un análisis con datos reales de Mendoza (ej. turismo o vitivinicultura), un diseño en Figma/Canva o un presupuesto completo.</li>
-              <li>• <strong>Curso corto online (4–8 hs):</strong> Probá un módulo introductorio de programación, finanzas, diseño UX o biotecnología y observá si se te pasa el tiempo volando.</li>
-              <li>• <strong>Clase de oyente:</strong> Asistí en silencio a una clase abierta de 1° año en la UNCuyo, UTN o universidades privadas locales.</li>
+              <li>• <strong>Mini-proyecto propio:</strong> Armá un análisis con datos de turismo o vitivinicultura de Mendoza, un prototipo en Figma/Canva o un presupuesto realista.</li>
+              <li>• <strong>Módulo corto online (4–8 hs):</strong> Probá una introducción a programación, datos, diseño UX o finanzas y observá si te atrapa.</li>
+              <li>• <strong>Clase abierta de oyente:</strong> Pedí asistir como oyente a una clase de 1° año en la UNCuyo, UTN o universidades locales.</li>
             </ul>
           </div>
 
@@ -435,53 +609,53 @@
               <span>Formato Social / Grupal</span>
             </div>
             <ul class="space-y-1.5 text-xs text-slate-200/95 leading-relaxed">
-              <li>• <strong>Voluntariado o acción comunitaria:</strong> Sumate 3 sábados a una ONG, comedor, refugio o campaña solidaria en Mendoza.</li>
-              <li>• <strong>Hackatón, debate o evento:</strong> Participá en un encuentro emprendedor, Polo TIC Mendoza, modelo de ONU u olimpíada en equipo.</li>
-              <li>• <strong>Visita o sombra laboral (1 día):</strong> Coordiná recorrer una bodega, laboratorio, estudio o empresa local viendo cómo trabaja el equipo.</li>
+              <li>• <strong>Voluntariado o acción local:</strong> Sumate a una ONG, campaña solidaria, actividad ambiental o proyecto comunitario en Mendoza.</li>
+              <li>• <strong>Hackatón, charla o encuentro:</strong> Participá en actividades del ecosistema emprendedor/TIC mendocino, debates o competencias en equipo.</li>
+              <li>• <strong>Jornada de observación (1 día):</strong> Coordiná visitar un estudio, laboratorio, empresa o emprendimiento local para ver cómo trabajan.</li>
             </ul>
           </div>
         </div>
       </div>
 
-      <!-- Registro de 2 Micro-experimentos reales -->
+      <!-- Registro de 2 pruebas reales -->
       <div class="space-y-4">
-        <h3 class="text-sm font-bold text-slate-800">Tus 2 pruebas en acción:</h3>
+        <h3 class="text-sm font-bold text-slate-800">Registro de tus 2 pruebas reales:</h3>
 
-        <!-- Experimento 1 -->
+        <!-- Prueba 1 -->
         <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Micro-experimento #1</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Prueba real #1</span>
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 cursor-pointer select-none">
               <input type="checkbox" id="exp-done-1" onchange="guardarDatos()" class="w-4 h-4 rounded text-emerald-600" />
-              <span>Completado</span>
+              <span>Completada</span>
             </label>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">¿Qué probé concretamente y con qué hipótesis se relaciona?</label>
-            <input type="text" id="exp-what-1" oninput="guardarDatos()" placeholder="Ej: Hice un curso gratuito de 6 hs de Python y armé un gráfico con datos del clima de Mendoza" class="w-full bg-white text-xs sm:text-sm px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600" />
+            <label for="exp-what-1" class="block text-xs font-semibold text-slate-600 mb-1">¿Qué hiciste concretamente y con qué hipótesis se vincula?</label>
+            <input type="text" id="exp-what-1" oninput="guardarDatos()" placeholder="Ej: Asistí como oyente a una clase introductoria y armé un mini-resumen práctico" class="w-full bg-white text-xs sm:text-sm px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">¿Qué sentí al hacerlo? (¿Se me pasó el tiempo volando o me agotó?)</label>
-            <textarea id="exp-feel-1" rows="2" oninput="guardarDatos()" placeholder="Ej: Me enganché mucho resolviendo los errores, me dio energía..." class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600"></textarea>
+            <label for="exp-feel-1" class="block text-xs font-semibold text-slate-600 mb-1">¿Qué registraste al hacerlo? (Energía, interés real, fricciones)</label>
+            <textarea id="exp-feel-1" rows="2" oninput="guardarDatos()" placeholder="Ej: Me dio mucha curiosidad la resolución práctica, aunque noté que..." class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600"></textarea>
           </div>
         </div>
 
-        <!-- Experimento 2 -->
+        <!-- Prueba 2 -->
         <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Micro-experimento #2</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Prueba real #2</span>
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 cursor-pointer select-none">
               <input type="checkbox" id="exp-done-2" onchange="guardarDatos()" class="w-4 h-4 rounded text-emerald-600" />
-              <span>Completado</span>
+              <span>Completada</span>
             </label>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">¿Qué probé concretamente?</label>
-            <input type="text" id="exp-what-2" oninput="guardarDatos()" placeholder="Ej: Fui de oyente a una clase abierta / Ayudé en la logística de un evento escolar" class="w-full bg-white text-xs sm:text-sm px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600" />
+            <label for="exp-what-2" class="block text-xs font-semibold text-slate-600 mb-1">¿Qué hiciste concretamente y con qué hipótesis se vincula?</label>
+            <input type="text" id="exp-what-2" oninput="guardarDatos()" placeholder="Ej: Participé en un taller/proyecto grupal o hice una prueba práctica de 5 horas" class="w-full bg-white text-xs sm:text-sm px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">¿Qué sentí al hacerlo?</label>
-            <textarea id="exp-feel-2" rows="2" oninput="guardarDatos()" placeholder="Ej: Me gustó el ambiente, pero sentí que me cansaba mucho..." class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600"></textarea>
+            <label for="exp-feel-2" class="block text-xs font-semibold text-slate-600 mb-1">¿Qué registraste al hacerlo? (Energía, interés real, fricciones)</label>
+            <textarea id="exp-feel-2" rows="2" oninput="guardarDatos()" placeholder="Ej: Me gustó mucho trabajar en equipo, pero me cansó..." class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600"></textarea>
           </div>
         </div>
       </div>
@@ -498,152 +672,153 @@
     </section>
 
     <!-- =====================================================================
-         FICHA 4: MATRIZ 2X2 DE DECISIÓN FINAL (SEMANA 8)
+         FICHA 4: MATRIZ 2X2 DE DECISIÓN FINAL
          ===================================================================== -->
     <section id="ficha-4" class="ficha-panel print-show-all hidden fade-in bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-sm space-y-6">
       <div class="border-b border-slate-100 pb-4">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-3 py-1 rounded-full">Ficha 4 · Semana 8</span>
-          <span class="text-xs text-slate-400 font-medium">Decisión con evidencia</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-3 py-1 rounded-full">Ficha 4 · Decisión Final</span>
+          <span class="text-xs text-slate-400 font-medium">Cruce con evidencia</span>
         </div>
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-2">Matriz 2x2 de Decisión Final</h2>
         <p class="text-sm text-slate-600 mt-1">
-          Ubicá tus 3 hipótesis según lo que descubriste: cruzá tu <strong>Energía Natural (Benziger)</strong> con tu <strong>Interés Real tras probar</strong>.
+          Ubicá tus 3 hipótesis cruzando tu <strong>Energía / Encaje con tu perfil</strong> y tu <strong>Interés Real tras probar</strong> en entrevistas y experimentos.
         </p>
       </div>
 
-      <!-- Selectores rápidos para ubicar las 3 hipótesis en los cuadrantes -->
+      <!-- Selectores para ubicar las 3 hipótesis en la matriz -->
       <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Asigná cada hipótesis a un cuadrante:</h3>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Ubicá cada hipótesis en su cuadrante:</h3>
 
         <div class="grid grid-cols-1 gap-2.5">
-          <!-- Selector Hipótesis 1 -->
+          <!-- Hipótesis 1 -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-3 rounded-xl border border-slate-200">
             <span class="text-xs sm:text-sm font-bold text-blue-700 truncate" id="m-label-1">1. Hipótesis 1</span>
             <select id="m-quad-1" onchange="actualizarMatriz()" class="text-xs sm:text-sm font-medium bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-2 text-slate-800 focus:outline-none focus:border-blue-600">
               <option value="">-- Elegir cuadrante --</option>
-              <option value="luz-verde">🟢 Luz Verde (Alta Energía + Alto Interés)</option>
-              <option value="talento">🔵 Talento / Hobby (Alta Energía + Bajo Interés)</option>
-              <option value="alerta">🟡 Alerta Desgaste (Baja Energía + Alto Interés)</option>
-              <option value="descartar">⚪ Descartar sin culpa (Baja Energía + Bajo Interés)</option>
+              <option value="luz-verde">🟢 Luz Verde (Plan A)</option>
+              <option value="talento">🔵 Talento / Hobby</option>
+              <option value="alerta">🟡 Alerta de Desgaste</option>
+              <option value="descartar">⚪ Descartar sin culpa</option>
             </select>
           </div>
 
-          <!-- Selector Hipótesis 2 -->
+          <!-- Hipótesis 2 -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-3 rounded-xl border border-slate-200">
             <span class="text-xs sm:text-sm font-bold text-emerald-700 truncate" id="m-label-2">2. Hipótesis 2</span>
             <select id="m-quad-2" onchange="actualizarMatriz()" class="text-xs sm:text-sm font-medium bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-2 text-slate-800 focus:outline-none focus:border-blue-600">
               <option value="">-- Elegir cuadrante --</option>
-              <option value="luz-verde">🟢 Luz Verde (Alta Energía + Alto Interés)</option>
-              <option value="talento">🔵 Talento / Hobby (Alta Energía + Bajo Interés)</option>
-              <option value="alerta">🟡 Alerta Desgaste (Baja Energía + Alto Interés)</option>
-              <option value="descartar">⚪ Descartar sin culpa (Baja Energía + Bajo Interés)</option>
+              <option value="luz-verde">🟢 Luz Verde (Plan A)</option>
+              <option value="talento">🔵 Talento / Hobby</option>
+              <option value="alerta">🟡 Alerta de Desgaste</option>
+              <option value="descartar">⚪ Descartar sin culpa</option>
             </select>
           </div>
 
-          <!-- Selector Hipótesis 3 -->
+          <!-- Hipótesis 3 -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-3 rounded-xl border border-slate-200">
             <span class="text-xs sm:text-sm font-bold text-amber-700 truncate" id="m-label-3">3. Hipótesis 3</span>
             <select id="m-quad-3" onchange="actualizarMatriz()" class="text-xs sm:text-sm font-medium bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-2 text-slate-800 focus:outline-none focus:border-blue-600">
               <option value="">-- Elegir cuadrante --</option>
-              <option value="luz-verde">🟢 Luz Verde (Alta Energía + Alto Interés)</option>
-              <option value="talento">🔵 Talento / Hobby (Alta Energía + Bajo Interés)</option>
-              <option value="alerta">🟡 Alerta Desgaste (Baja Energía + Alto Interés)</option>
-              <option value="descartar">⚪ Descartar sin culpa (Baja Energía + Bajo Interés)</option>
+              <option value="luz-verde">🟢 Luz Verde (Plan A)</option>
+              <option value="talento">🔵 Talento / Hobby</option>
+              <option value="alerta">🟡 Alerta de Desgaste</option>
+              <option value="descartar">⚪ Descartar sin culpa</option>
             </select>
           </div>
         </div>
       </div>
 
-      <!-- MATRIZ VISUAL 2x2 -->
+      <!-- Matriz Visual 2x2 -->
       <div class="space-y-2">
         <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500 px-1">
-          <span>↑ Eje Y: Energía Natural (Benziger)</span>
-          <span>Eje X: Interés tras Probar →</span>
+          <span>↑ Eje Y: Energía y Encaje con tu Perfil</span>
+          <span>Eje X: Interés Real tras Probar →</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <!-- Cuadrante Arriba-Izquierda: Alta Energía + Bajo Interés -->
+          <!-- Cuadrante Superior Izquierdo: Alta Energía / Bajo Interés Real -->
           <div class="rounded-2xl border-2 border-blue-200 bg-blue-50/70 p-4 flex flex-col justify-between min-h-[155px]">
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
-                <span class="text-[11px] font-extrabold uppercase text-blue-700">Alta Energía · Bajo Interés</span>
+                <span class="text-[11px] font-extrabold uppercase text-blue-700">Alta Energía · Menor Interés Real</span>
                 <span>🔵</span>
               </div>
-              <h4 class="font-bold text-slate-900 text-sm">Talento Oculto / Hobby</h4>
-              <p class="text-xs text-slate-600 mt-1">Te sale fácil, pero no te entusiasma como profesión principal. Mantenelo como complemento.</p>
+              <h4 class="font-bold text-slate-900 text-sm">Talento / Hobby</h4>
+              <p class="text-xs text-slate-600 mt-1">Te resulta natural o fácil, pero no te entusiasma como centro de tu carrera. Puede quedar como complemento.</p>
             </div>
             <div id="box-talento" class="mt-3 flex flex-wrap gap-1.5"></div>
           </div>
 
-          <!-- Cuadrante Arriba-Derecha: Alta Energía + Alto Interés (LUZ VERDE) -->
-          <div class="rounded-2xl border-2 border-emerald-400 bg-emerald-50/90 p-4 flex flex-col justify-between min-h-[155px] shadow-xs">
+          <!-- Cuadrante Superior Derecho: Alta Energía / Alto Interés Real -->
+          <div class="rounded-2xl border-2 border-emerald-400 bg-emerald-50/90 p-4 flex flex-col justify-between min-h-[155px] shadow-2xs">
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
-                <span class="text-[11px] font-extrabold uppercase text-emerald-800">Alta Energía · Alto Interés</span>
+                <span class="text-[11px] font-extrabold uppercase text-emerald-800">Alta Energía · Alto Interés Real</span>
                 <span>🟢</span>
               </div>
-              <h4 class="font-bold text-emerald-950 text-sm">¡Luz Verde! (Plan A)</h4>
-              <p class="text-xs text-emerald-900/80 mt-1">Encaja con tu cerebro y te motivó en la práctica. Avanzá con inscripción o profundización.</p>
+              <h4 class="font-bold text-emerald-950 text-sm">Luz Verde (Plan A)</h4>
+              <p class="text-xs text-emerald-900/80 mt-1">Alinea con tu energía y se sostuvo tras entrevistar y probar. Es tu opción principal a profundizar o inscribirte.</p>
             </div>
             <div id="box-luz-verde" class="mt-3 flex flex-wrap gap-1.5"></div>
           </div>
 
-          <!-- Cuadrante Abajo-Izquierda: Baja Energía + Bajo Interés -->
+          <!-- Cuadrante Inferior Izquierdo: Baja Energía / Bajo Interés Real -->
           <div class="rounded-2xl border-2 border-slate-200 bg-slate-100/80 p-4 flex flex-col justify-between min-h-[155px]">
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
-                <span class="text-[11px] font-extrabold uppercase text-slate-500">Baja Energía · Bajo Interés</span>
+                <span class="text-[11px] font-extrabold uppercase text-slate-500">Menor Energía · Bajo Interés Real</span>
                 <span>⚪</span>
               </div>
-              <h4 class="font-bold text-slate-800 text-sm">Descartar sin Culpa</h4>
-              <p class="text-xs text-slate-600 mt-1">¡Gran aprendizaje a tiempo! Te ahorraste meses o años de frustración antes de anotarte.</p>
+              <h4 class="font-bold text-slate-800 text-sm">Descartar sin culpa</h4>
+              <p class="text-xs text-slate-600 mt-1">Descartar a tiempo también es avanzar: evitás invertir años en algo que no te convence ni te recarga.</p>
             </div>
             <div id="box-descartar" class="mt-3 flex flex-wrap gap-1.5"></div>
           </div>
 
-          <!-- Cuadrante Abajo-Derecha: Baja Energía + Alto Interés -->
+          <!-- Cuadrante Inferior Derecho: Baja Energía / Alto Interés Real -->
           <div class="rounded-2xl border-2 border-amber-300 bg-amber-50/80 p-4 flex flex-col justify-between min-h-[155px]">
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
-                <span class="text-[11px] font-extrabold uppercase text-amber-800">Baja Energía · Alto Interés</span>
+                <span class="text-[11px] font-extrabold uppercase text-amber-800">Menor Energía · Alto Interés Real</span>
                 <span>🟡</span>
               </div>
               <h4 class="font-bold text-amber-950 text-sm">Alerta de Desgaste</h4>
-              <p class="text-xs text-amber-900/80 mt-1">Te atrae la idea, pero la tarea diaria te agota. Buscá un rol distinto dentro del mismo rubro.</p>
+              <p class="text-xs text-amber-900/80 mt-1">Te atrae la idea o el prestigio, pero la tarea concreta te agota. Revisá roles o especialidades dentro del área.</p>
             </div>
             <div id="box-alerta" class="mt-3 flex flex-wrap gap-1.5"></div>
           </div>
         </div>
       </div>
 
-      <!-- Síntesis Plan A y Plan B -->
+      <!-- Definición de Plan A y Plan B -->
       <div class="space-y-3 pt-2">
-        <h3 class="text-sm font-bold text-slate-800">Tu Próximo Paso Concreto (Próximos 90 días):</h3>
+        <h3 class="text-sm font-bold text-slate-800">Definí tu Plan A y tu Plan B:</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="bg-emerald-50/60 border border-emerald-200 p-3.5 rounded-2xl">
-            <label for="plan-a" class="block text-xs font-bold text-emerald-800 mb-1">🎯 Plan A (Opción principal a explorar/inscribir)</label>
-            <textarea id="plan-a" rows="2" oninput="guardarDatos()" placeholder="Ej: Anotarme al preuniversitario de... e ir a la charla abierta de octubre." class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-emerald-200 focus:outline-none focus:border-emerald-600"></textarea>
+            <label for="plan-a" class="block text-xs font-bold text-emerald-800 mb-1">🎯 Plan A (Opción principal)</label>
+            <textarea id="plan-a" rows="2" oninput="guardarDatos()" placeholder="Ej: Avanzar con la inscripción y el ingreso de..." class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-emerald-200 focus:outline-none focus:border-emerald-600"></textarea>
           </div>
           <div class="bg-blue-50/60 border border-blue-200 p-3.5 rounded-2xl">
             <label for="plan-b" class="block text-xs font-bold text-blue-800 mb-1">🔄 Plan B (Alternativa de respaldo)</label>
-            <textarea id="plan-b" rows="2" oninput="guardarDatos()" placeholder="Ej: Si no me convence el cursado inicial, validar la opción de..." class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-blue-200 focus:outline-none focus:border-blue-600"></textarea>
+            <textarea id="plan-b" rows="2" oninput="guardarDatos()" placeholder="Ej: Si necesito ajustar el rumbo o probar otra vía, explorar..." class="w-full bg-white text-xs sm:text-sm px-3 py-2 rounded-xl border border-blue-200 focus:outline-none focus:border-blue-600"></textarea>
           </div>
         </div>
       </div>
 
-      <!-- Bloque de cierre y CTA Mentor -->
+      <!-- Tarjeta de cierre con el Mentor -->
       <div class="no-print rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-5 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h3 class="font-bold text-base sm:text-lg">¿Querés revisar tu Matriz 2x2 juntos?</h3>
+          <h3 id="closing-mentor-title" class="font-bold text-base sm:text-lg">Revisá tu Matriz 2x2 con César Isola</h3>
           <p class="text-xs sm:text-sm text-emerald-50 mt-0.5">
-            Mandame un mensaje y charlamos 15 minutos sobre tus hallazgos, tus dudas y tus próximos pasos.
+            ¿Dudas entre tu Plan A y tu Plan B o querés validar tus pruebas? Escribime por WhatsApp y lo conversamos.
           </p>
         </div>
         <a id="cta-card-wa" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-emerald-800 hover:bg-emerald-50 active:scale-95 font-bold text-sm px-5 py-3 rounded-xl shadow-sm transition shrink-0">
-          <!-- Icono WhatsApp SVG -->
-          <svg class="w-5 h-5 text-emerald-600 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-          <span>Hablemos de tus resultados</span>
+          <svg class="w-5 h-5 text-emerald-600 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>Hablar con mi Mentor</span>
         </a>
       </div>
 
@@ -652,54 +827,59 @@
           ← Anterior
         </button>
         <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 active:scale-95 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-sm transition cursor-pointer">
-          <span>🖨️ Guardar / Imprimir Resumen</span>
+          <span>🖨️ Exportar / Imprimir Resumen</span>
         </button>
       </div>
     </section>
 
-    <!-- Pie discreto con utilidad de reinicio y nota de configuración -->
-    <footer class="no-print text-center text-xs text-slate-400 pt-2 pb-6 space-y-2">
-      <p>Metodología inspirada en Herminia Ibarra (<em>Working Identity</em>) + Perfiles de Energía Benziger.</p>
-      <div class="flex items-center justify-center gap-4">
-        <button type="button" onclick="reiniciarFormulario()" class="underline hover:text-slate-600 cursor-pointer">Borrar mis datos de este dispositivo</button>
-      </div>
+    <!-- Pie de página -->
+    <footer class="no-print text-center text-xs text-slate-400 pt-2 pb-6 space-y-1.5">
+      <p>Programa de orientación vocacional · Enfoque experimental y diagnóstico BTSA.</p>
+      <p>Guardá tus archivos PDF en tu dispositivo o Google Drive; tus notas se conservan en este navegador.</p>
     </footer>
 
   </main>
 
   <!-- =====================================================================
-       BOTÓN CTA WHATSAPP FIJO EN EL PIE (SIEMPRE VISIBLE EN MÓVIL Y DESKTOP)
+       BOTÓN CTA WHATSAPP FIJO EN EL PIE
        ===================================================================== -->
   <div class="no-print fixed bottom-0 inset-x-0 z-40 bg-white/90 backdrop-blur-md border-t border-slate-200 px-4 py-3 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
     <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
       <div class="hidden sm:block">
-        <p class="text-xs font-bold text-slate-900">¿Dudas con alguna ficha o carrera?</p>
-        <p class="text-[11px] text-slate-500">Tu mentor te acompaña a interpretar tus pruebas.</p>
+        <p id="fixed-mentor-name" class="text-xs font-bold text-slate-900">Mentor: César Isola</p>
+        <p class="text-[11px] text-slate-500">Consultá dudas sobre BTSA, carreras o experimentos.</p>
       </div>
       <a id="cta-fixed-wa" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto flex-1 sm:flex-initial inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.98] text-slate-950 font-extrabold text-sm px-5 py-3 rounded-2xl shadow-md transition">
-        <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.486 2 2 6.486 2 12c0 1.842.502 3.568 1.374 5.053L2 22l5.084-1.334A9.947 9.947 0 0012 22c5.514 0 10-4.486 10-10S17.514 2 12 2z"/></svg>
-        <span>Consultar con mi Mentor por WhatsApp</span>
+        <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.486 2 2 6.486 2 12c0 1.842.502 3.568 1.374 5.053L2 22l5.084-1.334A9.947 9.947 0 0012 22c5.514 0 10-4.486 10-10S17.514 2 12 2z"/>
+        </svg>
+        <span>WhatsApp con tu Mentor</span>
       </a>
     </div>
   </div>
 
   <!-- =====================================================================
-       LÓGICA INTERACTIVA (PERSISTENCIA, SINCRONIZACIÓN Y MATRIZ 2x2)
+       LÓGICA DE LA APLICACIÓN (FICHAS 0-4, PDFS EN SESIÓN, MATRIZ 2x2)
        ===================================================================== -->
   <script>
-    const STORAGE_KEY = 'brujula_accion_mendoza_v2';
+    const STORAGE_KEY = 'brujula_en_accion_mendoza_v3';
 
-    // Estado inicial de la aplicación
+    // Estado persistente de texto y navegación (los archivos PDF viven en sesión mediante ObjectURL)
     let state = {
-      activeTab: 1,
+      activeTab: 0,
       studentName: '',
+      btsaQ1: '',
+      btsaQ2: '',
+      btsaQ3: '',
+      btsaQ4: '',
+      informeMentorResumen: '',
       mentorTrad: '',
       mentorEmerg: '',
-      energiaAlta: '',
-      energiaBaja: '',
       hip1: '',
       hip2: '',
       hip3: '',
+      energiaAlta: '',
+      energiaBaja: '',
       entDone1: false, entWho1: '', entNote1: '',
       entDone2: false, entWho2: '', entNote2: '',
       entDone3: false, entWho3: '', entNote3: '',
@@ -712,36 +892,58 @@
       planB: ''
     };
 
-    // Inicialización al cargar la página
+    // Colección en memoria para los PDFs cargados en la sesión actual
+    // Cada elemento: { id, name, sizeKB, uploadedAt, url }
+    let sessionPDFs = [];
+
     window.addEventListener('DOMContentLoaded', () => {
-      configurarEnlacesWhatsApp();
+      aplicarConfigMentor();
       cargarDatos();
       renderizarTodo();
     });
 
-    // Configurar enlaces dinámicos de WhatsApp con el teléfono del mentor
-    function configurarEnlacesWhatsApp() {
-      const encodedMsg = encodeURIComponent(MENTOR_CONFIG.mensajeBase);
-      const waUrl = `https://wa.me/${MENTOR_CONFIG.whatsappNumero}?text=${encodedMsg}`;
+    // Aplica configuración del mentor al encabezado, cierre, WhatsApp y enlaces de preguntas
+    function aplicarConfigMentor() {
+      const badgeEl = document.getElementById('header-badge');
+      const titleEl = document.getElementById('header-title');
+      const closingEl = document.getElementById('closing-mentor-title');
+      const fixedMentorEl = document.getElementById('fixed-mentor-name');
+
+      if (badgeEl) badgeEl.textContent = `🧭 ${MENTOR_CONFIG.locationLabel}`;
+      if (titleEl) titleEl.textContent = MENTOR_CONFIG.programTitle;
+      if (closingEl) closingEl.textContent = `Revisá tu Matriz 2x2 con ${MENTOR_CONFIG.mentorName}`;
+      if (fixedMentorEl) fixedMentorEl.textContent = `Mentor: ${MENTOR_CONFIG.mentorName}`;
+      document.title = `${MENTOR_CONFIG.programTitle} — Guía Vocacional (${MENTOR_CONFIG.locationLabel})`;
+
+      const encodedBase = encodeURIComponent(MENTOR_CONFIG.mensajeBase);
+      const waUrl = `https://wa.me/${MENTOR_CONFIG.whatsappNumero}?text=${encodedBase}`;
       const fixedBtn = document.getElementById('cta-fixed-wa');
       const cardBtn = document.getElementById('cta-card-wa');
       if (fixedBtn) fixedBtn.href = waUrl;
       if (cardBtn) cardBtn.href = waUrl;
+
+      const shareQuestionsLink = document.getElementById('wa-share-questions');
+      if (shareQuestionsLink) {
+        const qMsg = encodeURIComponent(obtenerTextoPreguntas());
+        shareQuestionsLink.href = `https://wa.me/?text=${qMsg}`;
+      }
     }
 
-    // Cambiar entre las 4 fichas
+    // Navegación entre Ficha 0 y Ficha 4
     function cambiarFicha(num) {
       state.activeTab = num;
-      for (let i = 1; i <= 4; i++) {
+      for (let i = 0; i <= 4; i++) {
         const panel = document.getElementById(`ficha-${i}`);
         const tab = document.getElementById(`tab-${i}`);
+        if (!panel || !tab) continue;
+
         if (i === num) {
           panel.classList.remove('hidden');
-          tab.className = 'tab-btn flex-1 min-w-[130px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-blue-600 text-white shadow-sm';
+          tab.className = 'tab-btn flex-1 min-w-[115px] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-blue-600 text-white shadow-sm';
           tab.querySelector('span:first-child').className = 'w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-[11px] font-bold';
         } else {
           panel.classList.add('hidden');
-          tab.className = 'tab-btn flex-1 min-w-[130px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100';
+          tab.className = 'tab-btn flex-1 min-w-[115px] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100';
           tab.querySelector('span:first-child').className = 'w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center text-[11px] font-bold';
         }
       }
@@ -749,7 +951,162 @@
       guardarEnStorage();
     }
 
-    // Sincronizar nombres de las 3 hipótesis en Ficha 2 y Ficha 4
+    // =====================================================================
+    // GESTIÓN DE PDFS EN SESIÓN (FICHA 0)
+    // =====================================================================
+    function manejarCargaPDFs(event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+
+      let agregados = 0;
+      files.forEach((file) => {
+        const esPDF = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+        if (!esPDF) {
+          mostrarToast(`"${file.name}" no parece ser un archivo PDF`, '⚠️');
+          return;
+        }
+
+        const objectUrl = URL.createObjectURL(file);
+        const now = new Date();
+        const horaCorta = now.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+
+        sessionPDFs.push({
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          name: file.name,
+          sizeKB: Math.max(1, Math.round(file.size / 1024)),
+          uploadedAt: horaCorta,
+          url: objectUrl
+        });
+        agregados++;
+      });
+
+      // Limpiar input para permitir volver a elegir el mismo archivo si se desea
+      event.target.value = '';
+
+      if (agregados > 0) {
+        renderizarListaPDFs();
+        actualizarProgreso();
+        mostrarToast(
+          agregados === 1 ? 'PDF cargado para esta sesión' : `${agregados} PDFs cargados para esta sesión`,
+          '📄'
+        );
+      }
+    }
+
+    function renderizarListaPDFs() {
+      const container = document.getElementById('pdf-list-container');
+      const emptyState = document.getElementById('pdf-empty-state');
+      if (!container) return;
+
+      container.innerHTML = '';
+
+      if (sessionPDFs.length === 0) {
+        if (emptyState) {
+          container.appendChild(emptyState);
+          emptyState.classList.remove('hidden');
+        }
+        return;
+      }
+
+      sessionPDFs.forEach((pdf) => {
+        const card = document.createElement('div');
+        card.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-indigo-50/50 border border-indigo-200/80 rounded-2xl p-3.5';
+
+        const infoDiv = document.createElement('div');
+        infoDiv.className = 'min-w-0';
+        infoDiv.innerHTML = `
+          <p class="text-xs sm:text-sm font-bold text-slate-900 truncate">📄 ${escaparHTML(pdf.name)}</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">${pdf.sizeKB} KB · Cargado a las ${escaparHTML(pdf.uploadedAt)} (sesión activa)</p>
+        `;
+
+        const actionsDiv = document.createElement('div');
+        actionsDiv.className = 'no-print flex items-center gap-2 shrink-0';
+
+        const viewBtn = document.createElement('button');
+        viewBtn.type = 'button';
+        viewBtn.className = 'text-xs font-semibold bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-3 py-1.5 rounded-xl transition cursor-pointer';
+        viewBtn.textContent = 'Ver acá';
+        viewBtn.onclick = () => abrirVisorPDF(pdf);
+
+        const openLink = document.createElement('a');
+        openLink.href = pdf.url;
+        openLink.target = '_blank';
+        openLink.rel = 'noopener noreferrer';
+        openLink.className = 'text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-xl transition';
+        openLink.textContent = 'Abrir ↗';
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'text-xs font-semibold text-rose-600 hover:text-rose-800 px-2 py-1.5 rounded-xl cursor-pointer';
+        removeBtn.textContent = 'Quitar';
+        removeBtn.onclick = () => quitarPDF(pdf.id);
+
+        actionsDiv.appendChild(viewBtn);
+        actionsDiv.appendChild(openLink);
+        actionsDiv.appendChild(removeBtn);
+
+        card.appendChild(infoDiv);
+        card.appendChild(actionsDiv);
+        container.appendChild(card);
+      });
+    }
+
+    function abrirVisorPDF(pdf) {
+      const box = document.getElementById('pdf-viewer-box');
+      const frame = document.getElementById('pdf-viewer-frame');
+      const title = document.getElementById('pdf-viewer-title');
+      const extLink = document.getElementById('pdf-viewer-external');
+      if (!box || !frame) return;
+
+      frame.src = pdf.url;
+      if (title) title.textContent = `Vista previa: ${pdf.name}`;
+      if (extLink) extLink.href = pdf.url;
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function cerrarVisorPDF() {
+      const box = document.getElementById('pdf-viewer-box');
+      const frame = document.getElementById('pdf-viewer-frame');
+      if (frame) frame.src = '';
+      if (box) box.classList.add('hidden');
+    }
+
+    function quitarPDF(id) {
+      const target = sessionPDFs.find((p) => p.id === id);
+      if (target && target.url) {
+        URL.revokeObjectURL(target.url);
+      }
+      sessionPDFs = sessionPDFs.filter((p) => p.id !== id);
+      renderizarListaPDFs();
+      actualizarProgreso();
+      mostrarToast('PDF quitado de la vista de sesión', '🗑️');
+    }
+
+    // Helper para copiar notas de Ficha 0 hacia Ficha 1 si el estudiante lo desea
+    function copiarResumenDesdeFicha0() {
+      const notas = (state.informeMentorResumen || '').trim();
+      if (!notas) {
+        mostrarToast('Primero completá el resumen del informe en la Ficha 0', 'ℹ️');
+        return;
+      }
+      const tradEl = document.getElementById('mentor-trad');
+      const emergEl = document.getElementById('mentor-emerg');
+
+      if (tradEl && !tradEl.value.trim()) {
+        tradEl.value = notas;
+      } else if (emergEl && !emergEl.value.trim()) {
+        emergEl.value = notas;
+      } else {
+        emergEl.value = `${emergEl.value.trim()}\n${notas}`.trim();
+      }
+      guardarDatos(true);
+      mostrarToast('Notas copiadas a Ficha 1 para ayudarte a ordenar tus opciones', '↙️');
+    }
+
+    // =====================================================================
+    // SINCRONIZACIÓN DE HIPÓTESIS Y MATRIZ 2x2
+    // =====================================================================
     function actualizarHipotesis() {
       guardarDatos();
       sincronizarEtiquetasHipotesis();
@@ -770,7 +1127,6 @@
       document.getElementById('m-label-3').textContent = `3. ${h3}`;
     }
 
-    // Actualizar y dibujar fichas dentro de la Matriz 2x2
     function actualizarMatriz() {
       guardarDatos();
       renderizarMatrizVisual();
@@ -784,7 +1140,9 @@
         'descartar': document.getElementById('box-descartar')
       };
 
-      Object.values(boxes).forEach(box => { if (box) box.innerHTML = ''; });
+      Object.values(boxes).forEach((box) => {
+        if (box) box.innerHTML = '';
+      });
 
       const items = [
         { label: state.hip1.trim() || 'Hipótesis 1', quad: state.mQuad1, color: 'bg-blue-600 text-white' },
@@ -792,17 +1150,19 @@
         { label: state.hip3.trim() || 'Hipótesis 3', quad: state.mQuad3, color: 'bg-amber-600 text-white' }
       ];
 
-      items.forEach(item => {
+      items.forEach((item) => {
         if (item.quad && boxes[item.quad]) {
           const pill = document.createElement('span');
-          pill.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-bold shadow-xs ${item.color}`;
+          pill.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-bold shadow-2xs ${item.color}`;
           pill.textContent = item.label;
           boxes[item.quad].appendChild(pill);
         }
       });
     }
 
-    // Mostrar/ocultar preguntas guía en Ficha 2
+    // =====================================================================
+    // PREGUNTAS GUÍA Y COMPARTIR
+    // =====================================================================
     function togglePreguntas() {
       const body = document.getElementById('preguntas-body');
       const chevron = document.getElementById('preguntas-chevron');
@@ -810,53 +1170,73 @@
       chevron.textContent = isHidden ? 'Ver preguntas ▼' : 'Ocultar ▲';
     }
 
-    // Copiar las 5 preguntas al portapapeles (compatible con iframe/móvil)
-    function copiarPreguntas() {
-      const texto = `Hola! Estoy haciendo un proyecto de orientación vocacional en 5° año y me encantaría hacerte estas 5 preguntas cortitas (15 min) sobre tu carrera/trabajo:\n\n1. ¿Cómo es un martes cualquiera en tu cursado o trabajo?\n2. ¿Qué parte del día te da más energía y cuál te resulta más pesada?\n3. ¿Qué mito sobre esta carrera descubriste que era falso?\n4. ¿Qué habilidades reales se usan más hoy?\n5. Si volvieras a tener 17 años, ¿qué probarías antes de anotarte?`;
-      copiarTextoPortapapeles(texto, '¡Preguntas copiadas! Listas para pegar en WhatsApp.');
+    function obtenerTextoPreguntas() {
+      return [
+        'Hola! Estoy haciendo mi exploración vocacional de 5° año y me encantaría hacerte estas 5 preguntas cortas:',
+        '1. ¿Cómo es un martes cualquiera en tu cursado o trabajo?',
+        '2. ¿Qué parte del día te da más energía y cuál te resulta más pesada?',
+        '3. ¿Qué mito o idea sobre esta carrera descubriste que era falsa?',
+        '4. ¿Qué habilidades reales se usan más hoy en este campo?',
+        '5. Si volvieras a tener 17 años hoy en Mendoza, ¿qué probarías antes de anotarte?'
+      ].join('\n');
     }
 
-    // Compartir herramienta con un compañero
+    function copiarPreguntas() {
+      copiarTextoPortapapeles(obtenerTextoPreguntas(), 'Las 5 preguntas clave se copiaron al portapapeles');
+    }
+
     function compartirHerramienta() {
       const url = window.location.href;
-      const textoShare = `Mirá esta guía interactiva que estamos usando en 5° año para elegir carrera probando antes de decidir: ${url}`;
+      const texto = `Mirá esta guía interactiva (${MENTOR_CONFIG.programTitle}) para organizar tu elección vocacional en 5° año: ${url}`;
 
       if (navigator.share) {
         navigator.share({
-          title: 'Brújula en Acción — Guía Vocacional',
-          text: 'Te paso esta guía interactiva para elegir carrera en 4 pasos:',
+          title: MENTOR_CONFIG.programTitle,
+          text: texto,
           url: url
         }).catch(() => {});
       } else {
-        copiarTextoPortapapeles(textoShare, '¡Enlace copiado! Pegalo en el grupo de WhatsApp de 5°.');
+        copiarTextoPortapapeles(texto, 'Enlace copiado para compartir con un compañero');
       }
     }
 
     function copiarTextoPortapapeles(texto, mensajeExito) {
-      const tempInput = document.createElement('textarea');
-      tempInput.value = texto;
-      document.body.appendChild(tempInput);
-      tempInput.select();
+      const textarea = document.createElement('textarea');
+      textarea.value = texto;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'absolute';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+
       try {
         document.execCommand('copy');
         mostrarToast(mensajeExito, '📋');
       } catch (err) {
-        mostrarToast('No se pudo copiar automáticamente', '⚠️');
+        mostrarToast('No se pudo copiar automáticamente en este navegador', '⚠️');
       }
-      document.body.removeChild(tempInput);
+      document.body.removeChild(textarea);
     }
 
-    // Guardar todos los campos en el objeto state y localStorage
+    // =====================================================================
+    // PERSISTENCIA EN LOCALSTORAGE Y PROGRESO
+    // =====================================================================
     function guardarDatos(showFeedback = false) {
       state.studentName = document.getElementById('student-name').value;
+
+      state.btsaQ1 = document.getElementById('btsa-q1').value;
+      state.btsaQ2 = document.getElementById('btsa-q2').value;
+      state.btsaQ3 = document.getElementById('btsa-q3').value;
+      state.btsaQ4 = document.getElementById('btsa-q4').value;
+      state.informeMentorResumen = document.getElementById('informe-mentor-resumen').value;
+
       state.mentorTrad = document.getElementById('mentor-trad').value;
       state.mentorEmerg = document.getElementById('mentor-emerg').value;
-      state.energiaAlta = document.getElementById('energia-alta').value;
-      state.energiaBaja = document.getElementById('energia-baja').value;
-
       state.hip1 = document.getElementById('hip-1').value;
       state.hip2 = document.getElementById('hip-2').value;
       state.hip3 = document.getElementById('hip-3').value;
+      state.energiaAlta = document.getElementById('energia-alta').value;
+      state.energiaBaja = document.getElementById('energia-baja').value;
 
       state.entDone1 = document.getElementById('ent-done-1').checked;
       state.entWho1 = document.getElementById('ent-who-1').value;
@@ -889,7 +1269,7 @@
       actualizarProgreso();
 
       if (showFeedback) {
-        mostrarToast('Progreso guardado', '✅');
+        mostrarToast('Progreso guardado en este dispositivo', '💾');
       }
     }
 
@@ -897,7 +1277,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        console.warn('No se pudo acceder a localStorage', e);
+        console.warn('No se pudo guardar en localStorage:', e);
       }
     }
 
@@ -909,20 +1289,26 @@
           state = { ...state, ...parsed };
         }
       } catch (e) {
-        console.warn('Error leyendo localStorage', e);
+        console.warn('No se pudo leer localStorage:', e);
       }
     }
 
     function renderizarTodo() {
       document.getElementById('student-name').value = state.studentName || '';
+
+      document.getElementById('btsa-q1').value = state.btsaQ1 || '';
+      document.getElementById('btsa-q2').value = state.btsaQ2 || '';
+      document.getElementById('btsa-q3').value = state.btsaQ3 || '';
+      document.getElementById('btsa-q4').value = state.btsaQ4 || '';
+      document.getElementById('informe-mentor-resumen').value = state.informeMentorResumen || '';
+
       document.getElementById('mentor-trad').value = state.mentorTrad || '';
       document.getElementById('mentor-emerg').value = state.mentorEmerg || '';
-      document.getElementById('energia-alta').value = state.energiaAlta || '';
-      document.getElementById('energia-baja').value = state.energiaBaja || '';
-
       document.getElementById('hip-1').value = state.hip1 || '';
       document.getElementById('hip-2').value = state.hip2 || '';
       document.getElementById('hip-3').value = state.hip3 || '';
+      document.getElementById('energia-alta').value = state.energiaAlta || '';
+      document.getElementById('energia-baja').value = state.energiaBaja || '';
 
       document.getElementById('ent-done-1').checked = !!state.entDone1;
       document.getElementById('ent-who-1').value = state.entWho1 || '';
@@ -953,40 +1339,57 @@
 
       sincronizarEtiquetasHipotesis();
       renderizarMatrizVisual();
+      renderizarListaPDFs();
       actualizarProgreso();
-      cambiarFicha(state.activeTab || 1);
+      cambiarFicha(typeof state.activeTab === 'number' ? state.activeTab : 0);
     }
 
-    // Cálculo visual de porcentaje de avance (10 hitos clave)
+    // Cálculo de progreso sobre 12 hitos de las 5 fichas
     function actualizarProgreso() {
       let puntos = 0;
-      const total = 10;
+      const total = 12;
+
+      const tieneBTSA = !!(state.btsaQ1.trim() || state.btsaQ2.trim() || state.btsaQ3.trim() || state.btsaQ4.trim());
+      if (tieneBTSA || sessionPDFs.length > 0) puntos++;
+      if (state.informeMentorResumen.trim()) puntos++;
 
       if (state.mentorTrad.trim() || state.mentorEmerg.trim()) puntos++;
       if (state.hip1.trim() || state.hip2.trim() || state.hip3.trim()) puntos++;
       if (state.energiaAlta.trim() || state.energiaBaja.trim()) puntos++;
+
       if (state.entDone1 || state.entNote1.trim()) puntos++;
       if (state.entDone2 || state.entNote2.trim()) puntos++;
       if (state.entDone3 || state.entNote3.trim()) puntos++;
+
       if (state.expDone1 || state.expWhat1.trim()) puntos++;
       if (state.expDone2 || state.expWhat2.trim()) puntos++;
+
       if (state.mQuad1 || state.mQuad2 || state.mQuad3) puntos++;
-      if (state.planA.trim()) puntos++;
+      if (state.planA.trim() || state.planB.trim()) puntos++;
 
       const pct = Math.round((puntos / total) * 100);
-      document.getElementById('progress-bar').style.width = `${pct}%`;
-      document.getElementById('progress-text').textContent = `${pct}% completado`;
+      const bar = document.getElementById('progress-bar');
+      const txt = document.getElementById('progress-text');
+      if (bar) bar.style.width = `${pct}%`;
+      if (txt) txt.textContent = `${pct}% completado`;
     }
 
-    // Reinicio suave sin confirm() nativo
-    let confirmandoReinicio = false;
+    // Reinicio con doble toque en el botón Reiniciar (sin confirm() nativo)
+    let esperandoConfirmacionReinicio = false;
     function reiniciarFormulario() {
-      if (!confirmandoReinicio) {
-        confirmandoReinicio = true;
-        mostrarToast('Tocá de nuevo "Borrar mis datos" para confirmar', '⚠️');
-        setTimeout(() => { confirmandoReinicio = false; }, 4000);
+      if (!esperandoConfirmacionReinicio) {
+        esperandoConfirmacionReinicio = true;
+        mostrarToast('Tocá "Reiniciar" de nuevo para borrar tus datos guardados', '⚠️');
+        setTimeout(() => {
+          esperandoConfirmacionReinicio = false;
+        }, 4000);
         return;
       }
+
+      sessionPDFs.forEach((p) => {
+        if (p.url) URL.revokeObjectURL(p.url);
+      });
+      sessionPDFs = [];
       localStorage.removeItem(STORAGE_KEY);
       location.reload();
     }
@@ -994,15 +1397,29 @@
     let toastTimer;
     function mostrarToast(msg, icon = '✅') {
       const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      document.getElementById('toast-icon').textContent = icon;
+      const toastMsg = document.getElementById('toast-msg');
+      const toastIcon = document.getElementById('toast-icon');
+      if (!toast || !toastMsg || !toastIcon) return;
+
+      toastMsg.textContent = msg;
+      toastIcon.textContent = icon;
       toast.classList.remove('hidden');
       toast.classList.add('flex');
+
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.add('hidden');
         toast.classList.remove('flex');
-      }, 2800);
+      }, 3000);
+    }
+
+    function escaparHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
   </script>
 </body>
